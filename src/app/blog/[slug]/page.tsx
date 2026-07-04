@@ -9,6 +9,7 @@ import { client } from "@/sanity/lib/client";
 import { urlForImage } from "@/sanity/lib/image";
 import { formatDate } from "@/sanity/lib/format";
 import { postQuery, postSlugsQuery } from "@/sanity/lib/queries";
+import { siteUrl } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -38,19 +39,23 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await client.fetch<Post | null>(postQuery, { slug });
 
-  if (!post) return { title: "Post not found | MiracleFlow" };
+  if (!post) return { title: "Post not found" };
 
   const ogImage = post.coverImage?.asset
     ? urlForImage(post.coverImage).width(1200).height(630).fit("crop").url()
     : undefined;
 
   return {
-    title: `${post.title} | MiracleFlow`,
+    title: post.title,
     description: post.summary,
+    alternates: {
+      canonical: `/blog/${slug}`,
+    },
     openGraph: {
       type: "article",
       title: post.title,
       description: post.summary,
+      url: `/blog/${slug}`,
       publishedTime: post.publishedAt,
       images: ogImage ? [{ url: ogImage, width: 1200, height: 630 }] : undefined,
     },
@@ -73,18 +78,29 @@ export default async function PostPage({
 
   if (!post) notFound();
 
+  const canonicalUrl = `${siteUrl}/blog/${slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.summary,
     datePublished: post.publishedAt,
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+    url: canonicalUrl,
     author: post.author?.name
       ? { "@type": "Person", name: post.author.name }
-      : undefined,
+      : { "@type": "Organization", name: "MiracleFlow" },
+    publisher: {
+      "@type": "Organization",
+      name: "MiracleFlow",
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/logo.png`,
+      },
+    },
     image: post.coverImage?.asset
       ? urlForImage(post.coverImage).width(1200).height(630).fit("crop").url()
-      : undefined,
+      : `${siteUrl}/logo.png`,
   };
 
   return (

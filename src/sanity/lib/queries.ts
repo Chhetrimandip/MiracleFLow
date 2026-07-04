@@ -33,3 +33,12 @@ export const postQuery = groq`
 export const postSlugsQuery = groq`
   *[_type == "post" && defined(slug.current)]{ "slug": slug.current }
 `;
+
+// Slugs + last-modified timestamps — for the XML sitemap.
+export const postsSitemapQuery = groq`
+  *[_type == "post" && defined(slug.current)] | order(publishedAt desc) {
+    "slug": slug.current,
+    publishedAt,
+    _updatedAt
+  }
+`;

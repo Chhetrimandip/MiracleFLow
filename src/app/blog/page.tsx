@@ -11,9 +11,19 @@ import { postsQuery } from "@/sanity/lib/queries";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Blog | MiracleFlow",
+  title: "Blog",
   description:
     "Playbooks on capturing leads, automating bookings, and growing local businesses without lifting a finger.",
+  alternates: {
+    canonical: "/blog",
+  },
+  openGraph: {
+    type: "website",
+    title: "The Playbook | MiracleFlow",
+    description:
+      "Playbooks on capturing leads, automating bookings, and growing local businesses without lifting a finger.",
+    url: "/blog",
+  },
 };
 
 interface PostListItem {
