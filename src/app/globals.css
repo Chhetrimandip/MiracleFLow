@@ -48,6 +48,85 @@ body {
   overflow-x: clip;
 }
 
+/* --- Chat launcher mascot --- */
+
+/* Entrance: pop up from below with a soft squash, then settle into a slow idle bob. */
+@keyframes chatMascotPop {
+  0% {
+    transform: translateY(24px) scale(0);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(-4px) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes chatMascotBob {
+  0%, 100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-4px) scale(0.985, 1.015);
+  }
+}
+
+@keyframes chatMascotBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes chatCtaPop {
+  0% {
+    transform: translateY(8px) scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.mf-chat-mascot {
+  animation: chatMascotPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mf-chat-mascot svg {
+  animation: chatMascotBob 3.2s ease-in-out 0.5s infinite;
+}
+
+.mf-chat-mascot:hover svg {
+  animation-play-state: paused;
+}
+
+.mf-chat-eyes {
+  animation: chatMascotBlink 4.5s ease-in-out 1.2s infinite;
+  transform-origin: 32px 29px;
+}
+
+.mf-chat-cta {
+  animation: chatCtaPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-chat-mascot,
+  .mf-chat-mascot svg,
+  .mf-chat-eyes {
+    animation: none;
+  }
+  .mf-chat-cta {
+    animation: none;
+  }
+}
+
 @keyframes scrollBob {
   0%, 100% {
     transform: scaleY(1);

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import ChatLauncher from "@/components/ChatLauncher";
 import { siteConfig, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -89,6 +90,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <ChatLauncher />
       </body>
     </html>
   );
