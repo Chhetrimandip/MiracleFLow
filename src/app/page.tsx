@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import Image from "next/image";
 import Logo from "@/components/Logo";
@@ -33,15 +33,15 @@ const TECH_STACK: TechTool[] = [
     name: "OpenAI",
     src: "/openai-svgrepo-com.svg",
     category: "AI Intelligence",
-    title: "Intelligent query routing.",
-    description: "We build custom language models that analyze incoming messages, resolve customer questions, and qualify new leads automatically."
+    title: "RAG-powered query resolution.",
+    description: "We build Retrieval-Augmented Generation pipelines that anchor every AI response to your proprietary data — so outputs are accurate, cited, and grounded in your actual business context."
   },
   {
     name: "n8n / Make",
     src: "/n8n.svg",
     category: "Orchestration",
-    title: "System orchestrator.",
-    description: "We build secure backend pipelines that sync your calendar, billing, and customer databases with zero manual data entry."
+    title: "n8n workflow architecture.",
+    description: "We design multi-step n8n automation pipelines that orchestrate your entire customer journey — from lead capture to payment confirmation — with full observability and zero manual triggers."
   },
   {
     name: "Webflow",
@@ -135,7 +135,7 @@ export default function Home() {
       node.style.transform = "scale(0)";
       node.style.opacity = "0";
       setTimeout(() => {
-        node.style.transition = "opacity 0.5s ease, transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1)";
+        node.style.transition = "opacity 0.5s ease, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)";
         node.style.transform = "scale(1)";
         node.style.opacity = "1";
       }, 1500);
@@ -347,28 +347,28 @@ export default function Home() {
           id="hero-tag"
           className="font-display text-[11px] font-semibold tracking-[0.2em] uppercase text-vermillion mb-[22px]"
         >
-          A new kind of local agency
+          AI Automation &amp; Web Infrastructure
         </p>
         <h1
           id="hero-h1"
           className="font-display text-5xl sm:text-7xl md:text-8xl font-bold text-ink tracking-tight mb-[26px] max-w-[800px] leading-[1.03]"
         >
-          Stop leaking
+          Intelligent systems.
           <br />
-          leads.
+          Built to run.
         </h1>
         <p
           id="hero-sub"
-          className="font-sans text-[16px] sm:text-[20px] text-ink/80 max-w-[520px] mb-[44px] leading-relaxed"
+          className="font-sans text-[16px] sm:text-[20px] text-ink/80 max-w-[560px] mb-[44px] leading-relaxed"
         >
-          Your website, Google listing and messaging — automated to capture every customer, every time.
+          We engineer n8n workflow pipelines, RAG infrastructure, and semantic caching layers — then package them as a complete AI automation platform for growing businesses.
         </p>
         <a
           id="hero-cta"
           href="#section-cta"
           className="inline-flex items-center gap-2 bg-vermillion text-white font-display font-semibold text-sm py-4 px-8 rounded-full shadow-sm hover:opacity-90 transition-all duration-200"
         >
-          Book a free call &rarr;
+          Book a technical call &rarr;
         </a>
         
         {/* Animated Drawing Logo SVG */}
@@ -436,7 +436,7 @@ export default function Home() {
             data-delay="80"
             className="font-display text-4xl sm:text-6xl md:text-7xl font-bold text-bone tracking-tight mb-20 max-w-[820px] leading-[1.06] text-wrap"
           >
-            Most small businesses lose their best leads in the first 3 minutes.
+            Disconnected systems and slow responses compound every day.
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-[1px] bg-medium-clay/40 border border-medium-clay/40">
@@ -518,16 +518,16 @@ export default function Home() {
                 className="absolute top-1/2 left-0 w-full -translate-y-[calc(50%-28px)] opacity-0 transition-all duration-500 pointer-events-none"
               >
                 <p className="font-display text-[11px] font-semibold tracking-[0.16em] uppercase text-vermillion mb-4">
-                  02 — Google Business
+                  02 — Client Dashboard
                 </p>
                 <h3 className="font-display text-4xl sm:text-5xl font-bold text-ink tracking-tight mb-5 leading-[1.07]">
-                  Own your map listing.
+                  Your automations. Your visibility.
                 </h3>
                 <p className="font-sans text-[17px] leading-relaxed text-ink/80 mb-7 max-w-[440px]">
-                  We manage your Google Business Profile — photos, replies, posts, Q&amp;A — so you rank when locals search and your 5-star reputation does the selling.
+                  A real-time control interface showing every AI action your system takes — lead events, bot responses, booking confirmations, and workflow logs — so you stay in control without staying online.
                 </p>
                 <span className="font-sans text-xs font-semibold text-clay uppercase tracking-wider">
-                  Google Business Profile
+                  Real-time Logs &middot; Rule Engine &middot; Audit Trail
                 </span>
               </div>
 
@@ -537,16 +537,16 @@ export default function Home() {
                 className="absolute top-1/2 left-0 w-full -translate-y-[calc(50%-28px)] opacity-0 transition-all duration-500 pointer-events-none"
               >
                 <p className="font-display text-[11px] font-semibold tracking-[0.16em] uppercase text-vermillion mb-4">
-                  03 — Bots &amp; Automations
+                  03 — Workflow Automation
                 </p>
                 <h3 className="font-display text-4xl sm:text-5xl font-bold text-ink tracking-tight mb-5 leading-[1.07]">
-                  Reply, book, remind. While you sleep.
+                  Capture. Qualify. Convert. Automatically.
                 </h3>
                 <p className="font-sans text-[17px] leading-relaxed text-ink/80 mb-7 max-w-[440px]">
-                  SMS and website bots powered by OpenAI and Twilio, connected to n8n/Make — capturing every lead, confirming every booking, sending every reminder.
+                  n8n workflow pipelines connected to Twilio SMS, OpenAI language models, and your booking system — qualifying leads in under 30 seconds and confirming appointments without human intervention.
                 </p>
                 <span className="font-sans text-xs font-semibold text-clay uppercase tracking-wider">
-                  Twilio &middot; OpenAI &middot; n8n / Make
+                  Twilio &middot; OpenAI &middot; n8n
                 </span>
               </div>
             </div>
@@ -606,13 +606,13 @@ export default function Home() {
         {/* Item 2 */}
         <div data-reveal="up" data-delay="100" className="bg-white rounded-xl overflow-hidden shadow-sm border border-clay/10">
           <div className="relative w-full h-[200px]">
-            <Image src="/service-google-business.png" alt="Google Maps UI" fill className="object-cover" />
+            <Image src="/service-google-business.png" alt="Client dashboard interface" fill className="object-cover" />
           </div>
           <div className="p-8">
-            <p className="font-display text-[10px] font-bold tracking-wider text-vermillion uppercase mb-2">02 — Google Business</p>
-            <h3 className="font-display text-2xl font-bold text-ink mb-3">Own your map listing.</h3>
+            <p className="font-display text-[10px] font-bold tracking-wider text-vermillion uppercase mb-2">02 — Client Dashboard</p>
+            <h3 className="font-display text-2xl font-bold text-ink mb-3">Your automations. Your visibility.</h3>
             <p className="font-sans text-sm text-ink/80 leading-relaxed">
-              Photos, reviews, posts, and Q&amp;A managed so you rank when locals search your category.
+              A real-time control interface showing every AI action — lead events, bot replies, booking logs — so you stay in control without staying online.
             </p>
           </div>
         </div>
@@ -623,14 +623,73 @@ export default function Home() {
             <Image src="/service-sms-bot.png" alt="SMS Automation UI" fill className="object-cover" />
           </div>
           <div className="p-8">
-            <p className="font-display text-[10px] font-bold tracking-wider text-vermillion uppercase mb-2">03 — Bots &amp; Automations</p>
-            <h3 className="font-display text-2xl font-bold text-ink mb-3">Reply, book, remind. While you sleep.</h3>
+            <p className="font-display text-[10px] font-bold tracking-wider text-vermillion uppercase mb-2">03 — Workflow Automation</p>
+            <h3 className="font-display text-2xl font-bold text-ink mb-3">Capture. Qualify. Convert. Automatically.</h3>
             <p className="font-sans text-sm text-ink/80 leading-relaxed">
-              SMS and website chat bots powered by OpenAI — capturing every potential lead automatically.
+              n8n pipelines connected to Twilio and OpenAI — qualifying leads in under 30 seconds and confirming bookings without human intervention.
             </p>
           </div>
         </div>
       </div>
+
+      {/* ARCHITECTURE — Technical Pillars */}
+      <section className="bg-bone px-6 sm:px-14 py-28 border-t border-clay/20">
+        <div className="max-w-[1100px] mx-auto">
+          <p data-reveal="up" className="font-display text-[11px] font-semibold tracking-[0.2em] uppercase text-vermillion mb-5">
+            Core Architecture
+          </p>
+          <h2 data-reveal="up" data-delay="80" className="font-display text-4xl sm:text-6xl font-bold text-ink tracking-tight mb-6 max-w-[680px] leading-[1.06]">
+            Enterprise infrastructure.<br />SMB-priced delivery.
+          </h2>
+          <p data-reveal="up" data-delay="160" className="font-sans text-[17px] text-ink/75 max-w-[560px] mb-20 leading-relaxed">
+            We build the same technical stack deployed in enterprise AI systems — then package it as a complete managed platform for growing businesses.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] bg-clay/30 border border-clay/30">
+            <div data-reveal="up" className="bg-bone p-10 flex flex-col gap-4">
+              <div className="font-display text-[10px] font-bold tracking-[0.18em] uppercase text-vermillion">01 — Automation</div>
+              <h3 className="font-display font-bold text-xl text-ink">n8n Workflow Architecture</h3>
+              <p className="font-sans text-sm text-ink/70 leading-relaxed">Multi-step orchestration pipelines connecting CRMs, communication channels, calendars, and payment systems — triggering on every customer event with no manual intervention.</p>
+              <span className="font-mono text-[10px] text-clay/80 uppercase tracking-widest mt-auto">n8n &middot; Webhooks &middot; Event Triggers</span>
+            </div>
+
+            <div data-reveal="up" data-delay="80" className="bg-bone p-10 flex flex-col gap-4">
+              <div className="font-display text-[10px] font-bold tracking-[0.18em] uppercase text-vermillion">02 — Integration</div>
+              <h3 className="font-display font-bold text-xl text-ink">Custom API &amp; Middleware</h3>
+              <p className="font-sans text-sm text-ink/70 leading-relaxed">Middleware layers that bridge incompatible systems — translating data schemas, handling OAuth flows, and routing requests across REST and GraphQL enterprise API pipelines.</p>
+              <span className="font-mono text-[10px] text-clay/80 uppercase tracking-widest mt-auto">REST &middot; GraphQL &middot; OAuth 2.0</span>
+            </div>
+
+            <div data-reveal="up" data-delay="160" className="bg-bone p-10 flex flex-col gap-4">
+              <div className="font-display text-[10px] font-bold tracking-[0.18em] uppercase text-vermillion">03 — AI Grounding</div>
+              <h3 className="font-display font-bold text-xl text-ink">RAG Infrastructure</h3>
+              <p className="font-sans text-sm text-ink/70 leading-relaxed">Retrieval-Augmented Generation pipelines that anchor every AI response to your proprietary data — indexing internal documents so outputs are accurate, cited, and never hallucinated.</p>
+              <span className="font-mono text-[10px] text-clay/80 uppercase tracking-widest mt-auto">Vector DB &middot; Embeddings &middot; Pinecone</span>
+            </div>
+
+            <div data-reveal="up" data-delay="80" className="bg-bone p-10 flex flex-col gap-4">
+              <div className="font-display text-[10px] font-bold tracking-[0.18em] uppercase text-vermillion">04 — Cost Control</div>
+              <h3 className="font-display font-bold text-xl text-ink">Semantic Caching Layer</h3>
+              <p className="font-sans text-sm text-ink/70 leading-relaxed">A semantic similarity layer that intercepts near-duplicate queries before they reach your LLM — cutting token spend and response latency without sacrificing answer quality.</p>
+              <span className="font-mono text-[10px] text-clay/80 uppercase tracking-widest mt-auto">Redis &middot; Cosine Similarity &middot; LLM Cost Reduction</span>
+            </div>
+
+            <div data-reveal="up" data-delay="160" className="bg-bone p-10 flex flex-col gap-4">
+              <div className="font-display text-[10px] font-bold tracking-[0.18em] uppercase text-vermillion">05 — Web Platform</div>
+              <h3 className="font-display font-bold text-xl text-ink">Full-Stack Web Development</h3>
+              <p className="font-sans text-sm text-ink/70 leading-relaxed">Production-grade Next.js applications — booking portals, client dashboards, and AI-integrated interfaces — built for scale and deployed with CI/CD pipelines from day one.</p>
+              <span className="font-mono text-[10px] text-clay/80 uppercase tracking-widest mt-auto">Next.js &middot; TypeScript &middot; PostgreSQL</span>
+            </div>
+
+            <div data-reveal="up" data-delay="240" className="bg-bone p-10 flex flex-col gap-4 border-l-2 border-vermillion/30">
+              <div className="font-display text-[10px] font-bold tracking-[0.18em] uppercase text-vermillion">06 — Control Layer</div>
+              <h3 className="font-display font-bold text-xl text-ink">Client Intelligence Dashboard</h3>
+              <p className="font-sans text-sm text-ink/70 leading-relaxed">A real-time interface where clients monitor every AI action, review workflow logs, approve edge cases, and adjust automation rules — full visibility, zero technical overhead.</p>
+              <span className="font-mono text-[10px] text-clay/80 uppercase tracking-widest mt-auto">Real-time &middot; Audit Logs &middot; Rule Engine</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* HOW IT WORKS */}
       <section className="bg-bone/80 px-6 sm:px-14 py-28 border-t border-clay/20">
@@ -887,10 +946,10 @@ export default function Home() {
                 to flow?
               </h2>
               <p data-reveal="left" data-delay="80" className="font-sans text-[18px] text-clay/70 mb-7 leading-relaxed">
-                Book a free 30-minute call. We&apos;ll show you exactly where your leads are leaking and map out what automation looks like for your business.
+                Book a free 30-minute architecture call. We&apos;ll map your current stack, identify automation gaps, and scope a deployment plan — first workflow live within 14 days.
               </p>
               <p data-reveal="left" data-delay="140" className="font-sans text-[13px] text-clay/40">
-                No commitment &middot; Results visible week 1
+                No commitment &middot; Technical proposal within 48 hours
               </p>
             </div>
             
