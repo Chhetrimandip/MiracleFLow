@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import ChatLauncher from "@/components/ChatLauncher";
+import NewsletterPopup from "@/components/NewsletterPopup";
 import { siteConfig, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -91,6 +92,7 @@ export default function RootLayout({
         />
         {children}
         <ChatLauncher />
+        <NewsletterPopup />
       </body>
     </html>
   );
