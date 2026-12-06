@@ -25,8 +25,9 @@ function isRateLimited(ip: string): boolean {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: NextRequest) {
-  // req.ip is set by Vercel's edge runtime and cannot be spoofed via headers.
-  const ip = req.ip ?? req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
+  // Vercel supplies the client IP in a request header.
+  const forwardedFor = req.headers.get("x-vercel-forwarded-for") ?? req.headers.get("x-forwarded-for");
+  const ip = forwardedFor?.split(",")[0]?.trim() || "unknown";
 
   if (isRateLimited(ip)) {
     return NextResponse.json(
