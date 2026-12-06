@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import Image from "next/image";
 import Logo from "@/components/Logo";
+import PolicyLinks from "@/components/PolicyLinks";
 
 // Tech stack carousel data
 interface TechTool {
@@ -974,7 +975,8 @@ export default function Home() {
             Miracleflow
           </span>
         </div>
-        <span className="mt-4 sm:mt-0">
+        <div className="my-4 text-clay/75 sm:my-0"><PolicyLinks /></div>
+        <span>
           &copy; {new Date().getFullYear()} MiracleFlow. All rights reserved.
         </span>
       </footer>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import Logo from "@/components/Logo";
+import PolicyLinks from "@/components/PolicyLinks";
 
 export default function BlogLayout({
   children,
@@ -40,7 +41,8 @@ export default function BlogLayout({
             MiracleFlow
           </span>
         </Link>
-        <span className="mt-4 sm:mt-0">
+        <div className="my-4 text-clay/75 sm:my-0"><PolicyLinks /></div>
+        <span>
           &copy; {new Date().getFullYear()} MiracleFlow. All rights reserved.
         </span>
       </footer>

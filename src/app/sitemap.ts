@@ -29,6 +29,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.8,
     },
+    { url: `${siteUrl}/privacy` },
+    { url: `${siteUrl}/data-deletion` },
   ];
 
   // Blog posts, pulled live from Sanity.
